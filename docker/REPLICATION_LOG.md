@@ -4,23 +4,23 @@ year: 2018
 repo: gestom__stroll_bearnav
 url: https://github.com/gestom/stroll_bearnav
 commit: 70cb436
-paper: Navigation without localisation: reliable teach and repeat based on the convergence theorem
+paper: "Navigation without localisation: reliable teach and repeat based on the convergence theorem"
 languages: C++ (ROS 1 catkin, OpenCV 3 xfeatures2d)
 ros: ROS 1 Kinetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/sim_robot.py, docker/demo_driver.py, docker/evaluate.py, docker/teach.launch, docker/repeat.launch
 base_image: ros:kinetic-ros-base-xenial
-gpu_required: no
+gpu_required: "no"
 data: synthetic (ray-cast camera images from a 2D textured room simulator, generated at run time)
 demo: real mapper/navigator nodes teach a 25.4 m closed loop in a headless simulator, then repeat 4 traversals from a 1.0 m / 10 deg offset start with a biased actuator; ground-truth distance to the taught path per loop, compared with an open-loop profile-replay baseline (pixelTurnGain=0)
 run_command: docker build --progress=plain -t osrr/gestom__stroll_bearnav:demo . && docker run --rm --name osrr_bearnav -e ROS_MASTER_PORT=11442 osrr/gestom__stroll_bearnav:demo
 result: success
-result_detail: 129 local maps taught; BearNav repeat mean |e| per loop 0.345/0.059/0.024/0.025 m (start 1.000 m, end of loop 4 0.066 m, heading err 1.4 deg) vs baseline 0.844/0.845 m (heading err 24-29 deg); RESULT: PASS
+result_detail: "129 local maps taught; BearNav repeat mean |e| per loop 0.345/0.059/0.024/0.025 m (start 1.000 m, end of loop 4 0.066 m, heading err 1.4 deg) vs baseline 0.844/0.845 m (heading err 24-29 deg); RESULT: PASS"
 fixes: none to the upstream code (builds unchanged with catkin_make on Kinetic); refreshed expired ROS apt key; no robot or data released, so a ray-casting camera simulator plus a scripted joystick operator stand in for the robot
 image_size: 2.12 GB
 build_minutes: 3
 work_minutes: 45
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
