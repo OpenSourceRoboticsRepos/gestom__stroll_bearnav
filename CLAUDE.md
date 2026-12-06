@@ -43,3 +43,10 @@ docker build --progress=plain -t osrr/gestom__stroll_bearnav:demo .
 docker run --rm --name osrr_bearnav -e ROS_MASTER_PORT=11442 [-v $PWD/out:/out -e OUT=/out] osrr/gestom__stroll_bearnav:demo
 ```
 The run takes about 8 min and ends with `[demo] RESULT: PASS|FAIL`. Environment options: `LOOPS`, `OFFSET_Y`, `OFFSET_YAW`, `BASELINE`, `BASELINE_LOOPS`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/gestom__stroll_bearnav:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/gestom__stroll_bearnav:demo osrr/gestom__stroll_bearnav:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
