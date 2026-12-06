@@ -84,7 +84,8 @@ The trajectory plot (`trajectories.png` in OUT) shows the repeat run collapsing 
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2018/repos/gestom__stroll_bearnav
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/gestom__stroll_bearnav.git
+cd gestom__stroll_bearnav
 docker build --progress=plain -t osrr/gestom__stroll_bearnav:demo .
 docker run --rm --name osrr_bearnav -e ROS_MASTER_PORT=11442 -e OUT=/out -v $PWD/out:/out osrr/gestom__stroll_bearnav:demo
 ```
